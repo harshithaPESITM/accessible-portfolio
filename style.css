@@ -1,251 +1,957 @@
-/* ------------------------------
-   Global Styles
------------------------------- */
+/* =========================================
+   CSS VARIABLES
+========================================= */
+
+:root {
+
+    --bg-color: #ffffff;
+
+    --text-color: #374151;
+
+    --heading-color: #111827;
+
+    --primary-color: #2563eb;
+
+    --primary-dark: #1d4ed8;
+
+    --secondary-color: #eff6ff;
+
+    --card-color: #ffffff;
+
+    --border-color: #dbe2ea;
+
+    --shadow:
+        0 8px 25px rgba(0, 0, 0, 0.08);
+
+    --max-width: 1200px;
+
+    --radius: 14px;
+
+    --transition: 0.3s ease;
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] {
+
+    --bg-color: #111827;
+
+    --text-color: #e5e7eb;
+
+    --heading-color: #ffffff;
+
+    --primary-color: #60a5fa;
+
+    --primary-dark: #93c5fd;
+
+    --secondary-color: #1f2937;
+
+    --card-color: #1f2937;
+
+    --border-color: #374151;
+
+    --shadow:
+        0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================
+   RESET
+========================================= */
 
 * {
+
+    margin: 0;
+
+    padding: 0;
+
     box-sizing: border-box;
 }
 
+
 html {
+
     scroll-behavior: smooth;
 }
 
+
 body {
-    margin: 0;
-    font-family: Arial, Helvetica, sans-serif;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background-color:
+        var(--bg-color);
+
+    color:
+        var(--text-color);
+
     line-height: 1.6;
-    background-color: #ffffff;
-    color: #222222;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
 }
 
 
-/* ------------------------------
-   Skip Link
------------------------------- */
+img {
 
-.skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 10px;
-    padding: 10px 15px;
-    background-color: #000000;
-    color: #ffffff;
+    max-width: 100%;
+
+    height: auto;
+
+    display: block;
+}
+
+
+a {
+
+    color:
+        var(--primary-color);
+
     text-decoration: none;
+
+    transition:
+        color var(--transition);
+}
+
+
+a:hover {
+
+    color:
+        var(--primary-dark);
+}
+
+
+button {
+
+    font: inherit;
+}
+
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+.container {
+
+    width:
+        min(100% - 2rem, var(--max-width));
+
+    margin-inline: auto;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+
+    position: sticky;
+
+    top: 0;
+
     z-index: 1000;
+
+    background-color:
+        var(--bg-color);
+
+    border-bottom:
+        1px solid var(--border-color);
 }
 
-.skip-link:focus {
-    left: 10px;
-}
 
+.header-container {
 
-/* ------------------------------
-   Header and Navigation
------------------------------- */
-
-header {
-    background-color: #1f2937;
-    color: #ffffff;
-    padding: 20px;
-}
-
-nav {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-nav h1 {
-    margin: 0 0 15px;
-}
-
-nav ul {
     display: flex;
-    gap: 25px;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 20px 0;
+}
+
+
+.logo {
+
+    font-size: 1.5rem;
+
+    font-weight: 700;
+
+    color:
+        var(--heading-color);
+}
+
+
+.main-navigation ul {
+
     list-style: none;
-    padding: 0;
-    margin: 0;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
 }
 
-nav a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: bold;
+
+.main-navigation a {
+
+    font-weight: 600;
+
+    padding: 6px 8px;
 }
 
-nav a:hover,
-nav a:focus {
+
+.main-navigation a:hover {
+
     text-decoration: underline;
 }
 
 
-/* ------------------------------
-   Main Content
------------------------------- */
+.theme-button {
 
-main {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 50px 20px;
+    border:
+        1px solid var(--border-color);
+
+    background-color:
+        var(--card-color);
+
+    color:
+        var(--text-color);
+
+    border-radius: 50%;
+
+    width: 42px;
+
+    height: 42px;
+
+    cursor: pointer;
+
+    transition:
+        transform var(--transition);
 }
 
-section {
-    margin-bottom: 50px;
+
+.theme-button:hover {
+
+    transform:
+        rotate(15deg) scale(1.05);
 }
+
+
+/* =========================================
+   HERO
+========================================= */
 
 .hero {
-    padding: 40px 0;
+
+    padding: 70px 0;
+
+    background-color:
+        var(--secondary-color);
 }
 
-h2 {
-    font-size: 2rem;
+
+.hero-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 40px;
+
+    align-items: center;
+}
+
+
+.welcome-text {
+
+    color:
+        var(--primary-color);
+
+    font-weight: 700;
+
+    font-size: 1.1rem;
+}
+
+
+.hero h1 {
+
+    font-size:
+        clamp(2.5rem, 10vw, 4.5rem);
+
+    color:
+        var(--heading-color);
+
+    line-height: 1.1;
+
+    margin: 10px 0;
+}
+
+
+.hero h2 {
+
+    font-size: 1.3rem;
+
     margin-bottom: 20px;
+
+    color:
+        var(--text-color);
 }
 
-h3 {
-    margin-top: 0;
+
+.hero-content > p {
+
+    max-width: 650px;
 }
 
 
-/* ------------------------------
-   Links and Buttons
------------------------------- */
+.hero-buttons {
 
-a {
-    color: #0645ad;
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 30px;
 }
+
 
 .button {
+
     display: inline-block;
-    margin-top: 15px;
+
     padding: 12px 20px;
-    background-color: #0645ad;
-    color: #ffffff;
-    text-decoration: none;
-    border-radius: 5px;
-    font-weight: bold;
+
+    border-radius: 8px;
+
+    font-weight: 700;
+
+    transition:
+        transform var(--transition),
+        background-color var(--transition);
 }
 
-.button:hover,
-.button:focus {
-    background-color: #003b8f;
+
+.button:hover {
+
+    transform:
+        translateY(-3px);
 }
 
 
-/* ------------------------------
-   Skills
------------------------------- */
+.primary-button {
 
-.skills-list {
+    background-color:
+        var(--primary-color);
+
+    color: white;
+}
+
+
+.primary-button:hover {
+
+    background-color:
+        var(--primary-dark);
+
+    color: white;
+}
+
+
+.secondary-button {
+
+    border:
+        2px solid var(--primary-color);
+
+    color:
+        var(--primary-color);
+}
+
+
+.hero-card {
+
+    background-color:
+        var(--card-color);
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius:
+        var(--radius);
+
+    padding: 40px 25px;
+
+    text-align: center;
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+.profile-icon {
+
+    font-size: 5rem;
+
+    margin-bottom: 15px;
+}
+
+
+.hero-card h3 {
+
+    color:
+        var(--heading-color);
+
+    font-size: 1.5rem;
+}
+
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+section {
+
+    padding: 70px 0;
+}
+
+
+.section-title {
+
+    text-align: center;
+
+    font-size: 2rem;
+
+    color:
+        var(--heading-color);
+
+    margin-bottom: 40px;
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+.about-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+}
+
+
+.about-content p {
+
+    margin-bottom: 18px;
+}
+
+
+.about-highlight {
+
+    background-color:
+        var(--secondary-color);
+
+    padding: 25px;
+
+    border-radius:
+        var(--radius);
+
+    border:
+        1px solid var(--border-color);
+}
+
+
+.about-highlight h3 {
+
+    color:
+        var(--heading-color);
+
+    margin-bottom: 15px;
+}
+
+
+.about-highlight ul {
+
     padding-left: 20px;
 }
 
-.skills-list li {
+
+/* =========================================
+   SKILLS
+========================================= */
+
+.skills {
+
+    background-color:
+        var(--secondary-color);
+}
+
+
+.skills-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+}
+
+
+.skill-card {
+
+    background-color:
+        var(--card-color);
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius:
+        var(--radius);
+
+    padding: 25px;
+
+    text-align: center;
+
+    box-shadow:
+        var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+
+.skill-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+.skill-icon {
+
+    display: block;
+
+    font-size: 2.5rem;
+
+    margin-bottom: 15px;
+}
+
+
+.skill-card h3 {
+
+    color:
+        var(--heading-color);
+
+    margin-bottom: 10px;
+}
+
+
+/* =========================================
+   PROJECTS
+========================================= */
+
+.projects-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+}
+
+
+.project-card {
+
+    background-color:
+        var(--card-color);
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius:
+        var(--radius);
+
+    padding: 28px;
+
+    box-shadow:
+        var(--shadow);
+
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+
+.project-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+.project-number {
+
+    color:
+        var(--primary-color);
+
+    font-size: 1.2rem;
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+
+.project-card h3 {
+
+    color:
+        var(--heading-color);
+
+    margin-bottom: 12px;
+}
+
+
+.project-tags {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 20px;
+}
+
+
+.project-tags span {
+
+    background-color:
+        var(--secondary-color);
+
+    color:
+        var(--primary-color);
+
+    padding: 5px 10px;
+
+    border-radius: 20px;
+
+    font-size: 0.85rem;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   EDUCATION
+========================================= */
+
+.education {
+
+    background-color:
+        var(--secondary-color);
+}
+
+
+.education-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 20px;
+}
+
+
+.education-card {
+
+    background-color:
+        var(--card-color);
+
+    border:
+        1px solid var(--border-color);
+
+    border-radius:
+        var(--radius);
+
+    padding: 25px;
+
+    box-shadow:
+        var(--shadow);
+}
+
+
+.education-year {
+
+    display: inline-block;
+
+    color:
+        var(--primary-color);
+
+    font-weight: 700;
+
+    margin-bottom: 10px;
+}
+
+
+.education-card h3 {
+
+    color:
+        var(--heading-color);
+
     margin-bottom: 8px;
 }
 
 
-/* ------------------------------
-   Projects
------------------------------- */
+/* =========================================
+   CONTACT
+========================================= */
 
-article {
-    margin-bottom: 20px;
-    padding: 20px;
-    border: 1px solid #cccccc;
-    border-radius: 5px;
+.contact-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 30px;
+
+    align-items: center;
 }
 
 
-/* ------------------------------
-   Contact Form
------------------------------- */
+.contact-content h3 {
 
-form {
-    max-width: 600px;
-}
+    color:
+        var(--heading-color);
 
-.form-group {
-    margin-bottom: 20px;
-}
+    font-size: 1.5rem;
 
-label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: bold;
-}
-
-input,
-textarea {
-    width: 100%;
-    padding: 12px;
-    font-size: 1rem;
-    font-family: inherit;
-    border: 2px solid #555555;
-    border-radius: 5px;
-}
-
-textarea {
-    resize: vertical;
-}
-
-button {
-    padding: 12px 22px;
-    font-size: 1rem;
-    font-weight: bold;
-    border: 2px solid #000000;
-    border-radius: 5px;
-    background-color: #eeeeee;
-    color: #000000;
-    cursor: pointer;
-}
-
-button:hover,
-button:focus {
-    background-color: #dddddd;
+    margin-bottom: 15px;
 }
 
 
-/* ------------------------------
-   Keyboard Focus
------------------------------- */
+.contact-details {
 
-a:focus,
-button:focus,
-input:focus,
-textarea:focus {
-    outline: 3px solid #ff9900;
-    outline-offset: 3px;
-}
+    font-style: normal;
 
+    background-color:
+        var(--secondary-color);
 
-/* ------------------------------
-   Footer
------------------------------- */
-
-footer {
     padding: 25px;
-    text-align: center;
-    background-color: #1f2937;
-    color: #ffffff;
+
+    border-radius:
+        var(--radius);
+
+    border:
+        1px solid var(--border-color);
 }
 
 
-/* ------------------------------
-   Mobile Responsive Design
------------------------------- */
+.contact-details p {
 
-@media (max-width: 600px) {
+    margin-bottom: 15px;
 
-    nav ul {
-        flex-direction: column;
-        gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+
+.contact-details p:last-child {
+
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+
+    background-color:
+        var(--secondary-color);
+
+    border-top:
+        1px solid var(--border-color);
+
+    text-align: center;
+
+    padding: 30px 0;
+}
+
+
+.site-footer p {
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================================
+   TABLET - 768px
+========================================= */
+
+@media (min-width: 768px) {
+
+    .header-container {
+
+        flex-direction: row;
+
+        justify-content: space-between;
     }
 
-    main {
-        padding: 30px 15px;
+
+    .hero {
+
+        padding: 90px 0;
     }
 
-    h2 {
-        font-size: 1.6rem;
+
+    .hero-grid {
+
+        grid-template-columns:
+            1.5fr 1fr;
     }
+
+
+    .about-grid {
+
+        grid-template-columns:
+            2fr 1fr;
+    }
+
+
+    .skills-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .projects-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .education-grid {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+
+    .contact-grid {
+
+        grid-template-columns:
+            1fr 1fr;
+    }
+
+}
+
+
+/* =========================================
+   DESKTOP - 1024px
+========================================= */
+
+@media (min-width: 1024px) {
+
+    .skills-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+
+    .projects-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+
+    .education-grid {
+
+        grid-template-columns:
+            repeat(3, 1fr);
+    }
+
+
+    section {
+
+        padding: 90px 0;
+    }
+
+}
+
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1400px) {
+
+    .hero {
+
+        padding: 120px 0;
+    }
+
+}
+
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+
+    outline:
+        3px solid var(--primary-color);
+
+    outline-offset:
+        3px;
+}
+
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+
+        scroll-behavior: auto;
+    }
+
+
+    *,
+    *::before,
+    *::after {
+
+        transition: none !important;
+
+        animation: none !important;
+    }
+
 }
